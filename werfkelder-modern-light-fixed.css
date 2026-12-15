@@ -1,0 +1,68 @@
+/* De Werfkelder - Modern Light */
+html, body {
+  background: #f5f1eb !important;
+  color: #211b17 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+header, .header, .topbar, .navbar, .site-header {
+  background: #211b17 !important;
+  color: #ffffff !important;
+  border-bottom: 4px solid #d96925 !important;
+}
+
+main, .container, .content, .menu, .menu-container,
+.product-list, .order-container {
+  color: #211b17 !important;
+}
+
+section, .card, .product, .product-card, .category,
+.category-card, .menu-item, .order-item, .panel, .modal-content {
+  background: #fffdf9 !important;
+  color: #211b17 !important;
+  border: 1px solid #ded2c5 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 5px 18px rgba(45, 30, 18, 0.07) !important;
+}
+
+h1, h2, h3, h4, .title, .product-name, .category-name {
+  color: #211b17 !important;
+  font-weight: 800 !important;
+}
+
+p, small, .muted {
+  color: #74675d !important;
+}
+
+a {
+  color: #a94313 !important;
+}
+
+button, .btn, input[type="submit"], .button,
+.add-to-cart, .order-button {
+  background: #d96925 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-weight: 800 !important;
+}
+
+button:hover, .btn:hover, .button:hover {
+  background: #a94313 !important;
+}
+
+input, select, textarea {
+  background: #ffffff !important;
+  color: #211b17 !important;
+  border: 1px solid #ded2c5 !important;
+  border-radius: 8px !important;
+}
+
+.logo img, .site-logo img {
+  max-height: 68px !important;
+  object-fit: contain !important;
+}
+
+hr {
+  border-color: #ded2c5 !important;
+}
