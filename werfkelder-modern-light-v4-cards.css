@@ -1,0 +1,286 @@
+/* DE WERFKELDER — MODERN LIGHT / CARD LAYOUT
+   Herindeling met bestaande QRorder-onderdelen. */
+
+html, body {
+  background: #f2eee7 !important;
+  color: #211b17 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+body { margin: 0 !important; }
+
+/* Donkere merkbalk bovenaan */
+#staffOrderBadge {
+  background: #10100f !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#staffOrderBadge * {
+  background-color: transparent !important;
+  color: #ffffff !important;
+}
+
+/* Logogebied */
+#bestelHeader {
+  background: #10100f !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+#bestelHeader * {
+  border-color: transparent !important;
+}
+
+/* Centrale bestelkolom */
+#bestelformulier, #bestelForm {
+  max-width: 900px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  background: #f2eee7 !important;
+  color: #211b17 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Intro boven de lijst */
+#bestelformulier::before {
+  content: "BESTELLEN AAN TAFEL\\A Welkom bij De Werfkelder\\A Geniet van je avond. Bestel je favoriete drankje eenvoudig hieronder.";
+  display: block !important;
+  white-space: pre-line !important;
+  padding: 28px 28px 20px !important;
+  background: #f2eee7 !important;
+  color: #746b62 !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
+}
+#bestelformulier::before:first-line {
+  color: #d96925 !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 3px !important;
+}
+
+/* Bedieningsknop */
+#callWaiterButtonWrapper {
+  background: transparent !important;
+}
+#callWaiterButtonWrapper button,
+#callWaiterButtonWrapper a,
+#callWaiterButtonWrapper input,
+#callWaiterButtonWrapper > div {
+  background: #d96925 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+/* Tabel naar een lijst met afzonderlijke kaarten */
+#bestelBody {
+  display: block !important;
+  width: 100% !important;
+  border: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: transparent !important;
+  padding: 4px 22px 24px !important;
+  box-sizing: border-box !important;
+}
+#bestelBody tbody {
+  display: block !important;
+  width: 100% !important;
+}
+
+/* Categorieën als duidelijke donkere sectiekoppen */
+tr.bestelCategory {
+  display: block !important;
+  width: 100% !important;
+  margin: 18px 0 12px !important;
+  background: #171412 !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+tr.bestelCategory td,
+tr.bestelCategory th {
+  display: table-cell !important;
+  background: #171412 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  padding: 17px 18px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px !important;
+}
+tr.bestelCategory td *,
+tr.bestelCategory th * {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+/* Productkaart: afbeelding weg, naam links, bediening rechts */
+tr.bestelProduct {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 0 13px !important;
+  padding: 13px 15px !important;
+  background: #fffdf9 !important;
+  color: #211b17 !important;
+  border: 1px solid #e4dbd0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 16px rgba(37, 27, 18, 0.06) !important;
+}
+
+tr.bestelProduct td {
+  display: block !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  color: #211b17 !important;
+  border: 0 !important;
+  padding: 5px 7px !important;
+  min-width: 0 !important;
+}
+
+/* Verberg bestaande kleine thumbnails voor een rustigere kaart */
+tr.bestelProduct td.bestelProductImage {
+  display: none !important;
+}
+
+/* Productnaam/prijs links */
+tr.bestelProduct td.bestelProductTitleRow {
+  order: 1 !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  text-align: left !important;
+}
+div.bestelProductTitle,
+div.bestelProductTitle.clickable {
+  color: #211b17 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 17px !important;
+  line-height: 1.35 !important;
+  font-weight: 750 !important;
+}
+div.bestelProductIconsPriceRow,
+div.bestelProductIconsPriceRow * {
+  color: #746b62 !important;
+  font-size: 14px !important;
+}
+
+/* Aantal en knoppen rechts */
+tr.bestelProduct td.bestelProductQuantitySelect {
+  order: 2 !important;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  text-align: right !important;
+}
+div.bestelProductQuantityWrapper {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 7px !important;
+}
+div.inputProductQuantityShown {
+  min-width: 22px !important;
+  color: #211b17 !important;
+  text-align: center !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+/* Plus/min als compacte oranje bedieningsknoppen */
+div.bestelProductQuantityDown,
+div.bestelProductQuantityUp {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: #d96925 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+div.bestelProductQuantityDown img,
+div.bestelProductQuantityUp img {
+  display: none !important;
+}
+div.bestelProductQuantityDown::before {
+  content: "−" !important;
+  color: #ffffff !important;
+  font: 700 27px/1 Arial, sans-serif !important;
+}
+div.bestelProductQuantityUp::before {
+  content: "+" !important;
+  color: #ffffff !important;
+  font: 700 27px/1 Arial, sans-serif !important;
+}
+
+/* Bij nul alleen de plus tonen, net als de voorbeeldopmaak */
+tr.bestelProduct:has(div.inputProductQuantityShown.quantity-zero) div.bestelProductQuantityDown {
+  display: none !important;
+}
+tr.bestelProduct:has(div.inputProductQuantityShown.quantity-zero) div.inputProductQuantityShown {
+  display: none !important;
+}
+
+/* Invoervelden */
+#bestelformulier input,
+#bestelformulier select,
+#bestelformulier textarea {
+  border: 1px solid #ded5ca !important;
+  border-radius: 8px !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Onderste balk: donkere basis; specifieke kleur van de bestaande totalen */
+#bestelformulier button,
+#bestelformulier input[type="submit"] {
+  background: #d96925 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 600px) {
+  #bestelformulier, #bestelForm {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #bestelformulier::before {
+    padding: 22px 16px 16px !important;
+    font-size: 13px !important;
+  }
+  #bestelBody {
+    padding: 2px 12px 18px !important;
+  }
+  tr.bestelProduct {
+    padding: 9px 7px !important;
+    margin-bottom: 10px !important;
+  }
+  tr.bestelProduct td {
+    padding: 4px 5px !important;
+  }
+  div.bestelProductQuantityDown,
+  div.bestelProductQuantityUp {
+    width: 39px !important;
+    min-width: 39px !important;
+    height: 39px !important;
+    min-height: 39px !important;
+    border-radius: 10px !important;
+  }
+  div.bestelProductTitle,
+  div.bestelProductTitle.clickable {
+    font-size: 15px !important;
+  }
+}
