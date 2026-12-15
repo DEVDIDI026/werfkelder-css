@@ -1,0 +1,114 @@
+/* De Werfkelder - Modern Light
+   Gebaseerd op de echte QRorder-elementen uit de aangeleverde DevTools-screenshot.
+   Kleurpalet: warm wit, zwart en terracotta-oranje. */
+
+html, body {
+  background: #f5f1eb !important;
+  color: #211b17 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Bestelpagina */
+#bestelformulier,
+#bestelForm,
+#bestelBody {
+  background: #f5f1eb !important;
+  color: #211b17 !important;
+}
+
+/* Kopgedeelte */
+#bestelHeader {
+  background: #ffffff !important;
+  color: #211b17 !important;
+  border-bottom: 3px solid #d96925 !important;
+}
+
+/* Categorie-balken: echte class uit de HTML */
+tr.bestelCategory {
+  background: #211b17 !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid #d96925 !important;
+}
+
+tr.bestelCategory td,
+tr.bestelCategory th,
+tr.bestelCategory * {
+  background-color: transparent !important;
+  color: #ffffff !important;
+}
+
+/* Productregels: echte class uit de HTML */
+tr.bestelProduct {
+  background: #fffdf9 !important;
+  color: #211b17 !important;
+  border-bottom: 1px solid #ded2c5 !important;
+}
+
+tr.bestelProduct td {
+  background: #fffdf9 !important;
+  color: #211b17 !important;
+  border-bottom: 1px solid #ded2c5 !important;
+}
+
+/* Productnaam: echte classes uit de HTML */
+td.bestelProductTitleRow,
+div.bestelProductTitle,
+div.bestelProductTitle.clickable {
+  color: #211b17 !important;
+  font-weight: 700 !important;
+}
+
+/* Productprijs en omschrijving-achtige tekst zonder specifieke klasse */
+tr.bestelProduct td {
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* Aantal en plus/min-knoppen */
+td.bestelProductQuantitySelect button,
+td.bestelProductQuantitySelect input,
+td.bestelProductQuantitySelect a {
+  background: #ffffff !important;
+  color: #211b17 !important;
+  border: 1px solid #d96925 !important;
+  border-radius: 7px !important;
+  box-shadow: none !important;
+}
+
+/* Afbeeldingen van producten */
+td.bestelProductImage img {
+  border-radius: 8px !important;
+}
+
+/* Bedieningsknop */
+#callWaiterButtonWrapper button,
+#callWaiterButtonWrapper a,
+#callWaiterButtonWrapper input {
+  background: #d96925 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+/* Algemene knoppen */
+button,
+input[type="submit"],
+a.button {
+  border-radius: 8px !important;
+}
+
+/* Invoervelden */
+input,
+select,
+textarea {
+  border: 1px solid #ded2c5 !important;
+  border-radius: 7px !important;
+}
+
+/* Onderste bestelbalk */
+#bestelFooter,
+#bestelWinkelmand,
+#orderFooter {
+  background: #211b17 !important;
+  color: #ffffff !important;
+}
