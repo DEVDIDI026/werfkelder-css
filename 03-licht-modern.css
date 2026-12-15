@@ -1,0 +1,14 @@
+/* De Werfkelder — Licht & modern */
+:root{--wk-bg:#f5f1eb;--wk-panel:#fffdf9;--wk-panel2:#eee7dd;--wk-text:#211b17;--wk-muted:#74675d;--wk-accent:#d96925;--wk-accent2:#a94313;--wk-border:#ded2c5}
+html,body{background:var(--wk-bg)!important;color:var(--wk-text)!important;font-family:Arial,Helvetica,sans-serif!important}
+header,.header,.topbar,.navbar,.site-header{background:#211b17!important;color:#fff!important;border-bottom:4px solid var(--wk-accent)!important}
+main,.container,.content,.menu,.menu-container,.product-list,.order-container{color:var(--wk-text)!important}
+section,.card,.product,.product-card,.category,.category-card,.menu-item,.order-item,.panel,.modal-content{background:var(--wk-panel)!important;color:var(--wk-text)!important;border:1px solid var(--wk-border)!important;border-radius:14px!important;box-shadow:0 5px 18px rgba(45,30,18,.07)!important}
+h1,h2,h3,h4,.title,.product-name,.category-name{color:#211b17!important;font-weight:800!important}
+p,small,.description,.product-description,.muted{color:var(--wk-muted)!important}
+a{color:var(--wk-accent2)!important}
+button,.btn,input[type=submit],.button,.add-to-cart,.order-button{background:var(--wk-accent)!important;color:#fff!important;border:0!important;border-radius:8px!important;font-weight:800!important}
+button:hover,.btn:hover,.button:hover{background:var(--wk-accent2)!important}
+input,select,textarea{background:#fff!important;color:var(--wk-text)!important;border:1px solid var(--wk-border)!important;border-radius:8px!important}
+img[alt*=logo i],.logo img,.site-logo img{max-height:68px!important;object-fit:contain}
+hr{border-color:var(--wk-border)!important}
