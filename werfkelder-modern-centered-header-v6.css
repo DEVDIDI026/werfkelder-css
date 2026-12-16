@@ -1,0 +1,922 @@
+/* DE WERFKELDER — V5 PREMIUM QRORDER THEME
+   Alleen CSS: bestaande QRorder-functionaliteit en bestelvelden blijven intact.
+   Kleuren: warm ivoor, bijna zwart, Werfkelder-oranje en zacht groen. */
+
+:root {
+  --wk-bg: #f3f0e9;
+  --wk-surface: #fffefa;
+  --wk-ink: #191714;
+  --wk-muted: #777168;
+  --wk-orange: #c96b32;
+  --wk-orange-dark: #ad5524;
+  --wk-line: #e5ded4;
+  --wk-green: #438d50;
+  --wk-green-dark: #347640;
+  --wk-red: #bd443b;
+  --wk-shadow: 0 8px 24px rgba(28, 22, 16, .07);
+}
+
+html, body {
+  background: var(--wk-bg) !important;
+  color: var(--wk-ink) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { margin: 0 !important; }
+
+/* ---------- BESTELPAGINA ---------- */
+
+body:has(#bestelForm),
+body:has(#bestelBody) {
+  background: var(--wk-bg) !important;
+  color: var(--wk-ink) !important;
+}
+
+/* Logo/header: één rustig zwart vlak */
+#bestelHeader {
+  background: #11100f !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 18px 20px 20px !important;
+  min-height: 0 !important;
+}
+#bestelHeader * {
+  color: #fff !important;
+  border-color: transparent !important;
+}
+#bestelHeader img {
+  max-width: 150px !important;
+  max-height: 130px !important;
+  object-fit: contain !important;
+  border-radius: 12px !important;
+}
+
+/* Tafelnummer: geen los wit balkje meer, maar onderdeel van de zwarte header */
+body:has(#bestelForm) h1,
+body:has(#bestelBody) h1,
+#bestelHeader + h1,
+#bestelHeader ~ h1 {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 17px 22px 22px !important;
+  background: #11100f !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 0 0 18px 18px !important;
+  box-shadow: none !important;
+  text-align: left !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+  font-size: 25px !important;
+  line-height: 1.2 !important;
+  font-weight: 750 !important;
+  letter-spacing: .2px !important;
+}
+
+/* QRorder kolom */
+#bestelformulier, #bestelForm {
+  width: 100% !important;
+  max-width: 900px !important;
+  margin: 0 auto !important;
+  background: var(--wk-bg) !important;
+  color: var(--wk-ink) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+  box-sizing: border-box !important;
+}
+
+/* Intro: korte, nette typografie. Geen samengeplakte regels of nep-H1. */
+#bestelformulier::before {
+  content: "BESTELLEN AAN TAFEL\A Geniet van je avond. Bestel je favoriete drankje eenvoudig hieronder.";
+  display: block !important;
+  white-space: pre-line !important;
+  padding: 30px 26px 26px !important;
+  margin: 0 !important;
+  background: var(--wk-bg) !important;
+  color: var(--wk-muted) !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  font-weight: 400 !important;
+}
+#bestelformulier::before:first-line {
+  color: var(--wk-orange) !important;
+  font-size: 12px !important;
+  line-height: 2.4 !important;
+  font-weight: 800 !important;
+  letter-spacing: 2.5px !important;
+}
+
+/* Bedieningsknop */
+#callWaiterButtonWrapper {
+  background: transparent !important;
+  padding: 0 22px 20px !important;
+  box-sizing: border-box !important;
+}
+#callWaiterButtonWrapper button,
+#callWaiterButtonWrapper a,
+#callWaiterButtonWrapper input,
+#callWaiterButtonWrapper > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 62px !important;
+  box-sizing: border-box !important;
+  background: var(--wk-orange) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 15px !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-size: 18px !important;
+  font-weight: 750 !important;
+}
+
+/* Productentabel wordt een nette verticale kaartlijst */
+#bestelBody {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 20px 26px !important;
+  border: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: transparent !important;
+}
+#bestelBody tbody {
+  display: block !important;
+  width: 100% !important;
+}
+
+/* Categorie: pijl rechts, tekst links, geen overlap */
+#bestelBody tr.bestelCategory {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 18px 0 12px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #171513 !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
+}
+#bestelBody tr.bestelCategory td,
+#bestelBody tr.bestelCategory th {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 19px 54px 19px 20px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  color: #fff !important;
+  border: 0 !important;
+  text-align: left !important;
+  font-family: inherit !important;
+  font-size: 15px !important;
+  line-height: 1.3 !important;
+  font-weight: 800 !important;
+  letter-spacing: 1.6px !important;
+  position: relative !important;
+}
+#bestelBody tr.bestelCategory td *,
+#bestelBody tr.bestelCategory th * {
+  color: #fff !important;
+  background: transparent !important;
+  float: none !important;
+}
+/* QRorder's bestaande uitklappijl blijft zichtbaar maar staat rechts */
+#bestelBody tr.bestelCategory img,
+#bestelBody tr.bestelCategory .arrow,
+#bestelBody tr.bestelCategory .categoryArrow,
+#bestelBody tr.bestelCategory .collapse,
+#bestelBody tr.bestelCategory .fa,
+#bestelBody tr.bestelCategory i {
+  display: none !important;
+}
+#bestelBody tr.bestelCategory::after {
+  content: "" !important;
+  position: absolute !important;
+  right: 20px !important;
+  top: 50% !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-right: 2px solid #fff !important;
+  border-bottom: 2px solid #fff !important;
+  transform: translateY(-70%) rotate(45deg) !important;
+  pointer-events: none !important;
+}
+
+/* Productkaarten: afbeelding links, naam/18+ badge en prijs midden, plus rechts */
+#bestelBody tr.bestelProduct {
+  display: grid !important;
+  grid-template-columns: 48px minmax(0, 1fr) auto !important;
+  grid-template-areas: "image title quantity" !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 0 12px !important;
+  padding: 13px 14px !important;
+  background: var(--wk-surface) !important;
+  color: var(--wk-ink) !important;
+  border: 1px solid var(--wk-line) !important;
+  border-radius: 17px !important;
+  box-shadow: var(--wk-shadow) !important;
+}
+#bestelBody tr.bestelProduct td {
+  display: block !important;
+  min-width: 0 !important;
+  width: auto !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  color: var(--wk-ink) !important;
+  border: 0 !important;
+  vertical-align: middle !important;
+}
+#bestelBody tr.bestelProduct td.bestelProductImage {
+  grid-area: image !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#bestelBody tr.bestelProduct td.bestelProductImage img {
+  display: block !important;
+  width: 42px !important;
+  height: 48px !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  border-radius: 8px !important;
+}
+#bestelBody tr.bestelProduct td.bestelProductTitleRow {
+  grid-area: title !important;
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  min-height: 52px !important;
+  padding: 0 2px !important;
+  text-align: left !important;
+}
+#bestelBody .bestelProductTitle,
+#bestelBody .bestelProductTitle.clickable {
+  display: block !important;
+  color: var(--wk-ink) !important;
+  font-family: inherit !important;
+  font-size: 16px !important;
+  line-height: 1.3 !important;
+  font-weight: 750 !important;
+  text-align: left !important;
+  text-decoration: none !important;
+}
+/* Laat bestaande producticonen/badges, waaronder 18+, expliciet staan */
+#bestelBody .bestelProductIconsPriceRow {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  width: 100% !important;
+  min-height: 18px !important;
+  color: var(--wk-muted) !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+}
+#bestelBody .bestelProductIconsPriceRow img,
+#bestelBody .bestelProductIconsPriceRow svg,
+#bestelBody .bestelProductIconsPriceRow span,
+#bestelBody .bestelProductIconsPriceRow i {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  vertical-align: middle !important;
+}
+#bestelBody .bestelProductIconsPriceRow img {
+  max-width: 25px !important;
+  max-height: 22px !important;
+  object-fit: contain !important;
+}
+#bestelBody tr.bestelProduct td.bestelProductQuantitySelect {
+  grid-area: quantity !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  text-align: right !important;
+}
+#bestelBody .bestelProductQuantityWrapper {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 7px !important;
+}
+#bestelBody .inputProductQuantityShown {
+  min-width: 18px !important;
+  color: var(--wk-ink) !important;
+  text-align: center !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+/* Plus/min-knoppen */
+#bestelBody .bestelProductQuantityDown,
+#bestelBody .bestelProductQuantityUp {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 42px !important;
+  min-width: 42px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  background: var(--wk-orange) !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+#bestelBody .bestelProductQuantityDown img,
+#bestelBody .bestelProductQuantityUp img { display: none !important; }
+#bestelBody .bestelProductQuantityDown::before {
+  content: "−" !important;
+  color: #fff !important;
+  font: 700 25px/1 Arial, sans-serif !important;
+}
+#bestelBody .bestelProductQuantityUp::before {
+  content: "+" !important;
+  color: #fff !important;
+  font: 700 25px/1 Arial, sans-serif !important;
+}
+#bestelBody tr.bestelProduct:has(.inputProductQuantityShown.quantity-zero) .bestelProductQuantityDown,
+#bestelBody tr.bestelProduct:has(.inputProductQuantityShown.quantity-zero) .inputProductQuantityShown {
+  display: none !important;
+}
+
+/* Formvelden */
+#bestelformulier input,
+#bestelformulier select,
+#bestelformulier textarea {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--wk-line) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: var(--wk-ink) !important;
+  font-family: inherit !important;
+  box-shadow: none !important;
+}
+
+/* Bestelbedrag / vaste onderbalk: maak het QRorder-blauw warm zwart */
+#bestelformulier button,
+#bestelformulier input[type="submit"],
+#bestelForm button,
+#bestelForm input[type="submit"] {
+  background: var(--wk-orange) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
+}
+
+/* Veelgebruikte QRorder footer/totaalcontainers */
+#bestelFooter, #bestelTotal, #bestelTotaal, #bestelTotaalBalk,
+#bestelTotalContainer, #bestelTotaalContainer, #bestelFooterWrapper,
+.bestelFooter, .bestelTotal, .bestelTotaal, .bestelTotaalBalk,
+.bestelTotalContainer, .bestelTotaalContainer, .orderFooter, .orderTotal,
+#orderFooter, #orderTotal, #orderTotalContainer {
+  background: #171513 !important;
+  color: #fff !important;
+  border-color: #171513 !important;
+  box-shadow: 0 -5px 18px rgba(0,0,0,.10) !important;
+}
+#bestelFooter *, #bestelTotal *, #bestelTotaal *, #bestelTotaalBalk *,
+#bestelTotalContainer *, #bestelTotaalContainer *, #bestelFooterWrapper *,
+.bestelFooter *, .bestelTotal *, .bestelTotaal *, .bestelTotaalBalk *,
+.bestelTotalContainer *, .bestelTotaalContainer *, .orderFooter *, .orderTotal *,
+#orderFooter *, #orderTotal *, #orderTotalContainer * {
+  color: #fff !important;
+}
+
+/* Minimum bestelbedrag blijft een zachte waarschuwing */
+#bestelformulier [class*="minimum"],
+#bestelForm [class*="minimum"],
+#bestelformulier [id*="minimum"],
+#bestelForm [id*="minimum"] {
+  background: #fff4d4 !important;
+  color: #765719 !important;
+  border-color: #e8c86a !important;
+}
+
+/* ---------- BESTELLING CONTROLEREN / BETALEN ---------- */
+/* Deze regels zijn bewust algemeen: QRorder gebruikt aparte pagina's
+   voor controleren en online betalen, zonder #bestelForm. */
+
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) {
+  background: var(--wk-bg) !important;
+  color: var(--wk-ink) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+}
+
+/* Algemene contentkolom en betaal-/controlekaarten */
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) main,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) #content,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) #container,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .container,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .content,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .paymentContainer,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .orderContainer {
+  max-width: 760px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) h1,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) h2,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) h3 {
+  color: #20201d !important;
+  font-family: inherit !important;
+  font-weight: 750 !important;
+  letter-spacing: -.3px !important;
+  text-align: center !important;
+}
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) p {
+  color: var(--wk-muted) !important;
+  font-family: inherit !important;
+  line-height: 1.55 !important;
+}
+
+/* Logo op betaal- en bevestigingsschermen */
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) img[alt*="logo"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) img[src*="logo"] {
+  display: block !important;
+  max-width: 180px !important;
+  max-height: 150px !important;
+  object-fit: contain !important;
+  margin: 24px auto !important;
+  border-radius: 14px !important;
+}
+
+/* Samenvatting van bestelling */
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) table,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .orderOverview,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .bestelling,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="order-summary"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="besteloverzicht"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="bestelling"] {
+  width: calc(100% - 32px) !important;
+  max-width: 720px !important;
+  margin: 22px auto !important;
+  box-sizing: border-box !important;
+  background: var(--wk-surface) !important;
+  color: var(--wk-ink) !important;
+  border: 1px solid var(--wk-line) !important;
+  border-radius: 17px !important;
+  box-shadow: var(--wk-shadow) !important;
+  overflow: hidden !important;
+}
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) th {
+  background: #f8f5ef !important;
+  color: var(--wk-muted) !important;
+}
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) td,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) th {
+  border-color: var(--wk-line) !important;
+  padding: 13px !important;
+}
+
+/* Betaal-/bevestigknoppen: QRorder groen blijft herkenbaar maar verfijnd */
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) button,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) input[type="submit"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) a.button,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .btn,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="button"] {
+  box-sizing: border-box !important;
+  border-radius: 12px !important;
+  font-family: inherit !important;
+  font-weight: 750 !important;
+  box-shadow: none !important;
+}
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) button[type="submit"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) input[type="submit"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .btn-success,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="pay"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="confirm"] {
+  background: var(--wk-green) !important;
+  color: #fff !important;
+  border: 0 !important;
+  min-height: 54px !important;
+}
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="cancel"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) [value*="Stoppen"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) [value*="Annuleren"] {
+  background: #f3e8e5 !important;
+  color: var(--wk-red) !important;
+  border: 1px solid #e8cbc5 !important;
+}
+
+/* QRorder-vermelding subtiel */
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) footer,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .footer {
+  color: #918b82 !important;
+  background: transparent !important;
+  text-align: center !important;
+  box-shadow: none !important;
+}
+
+/* ---------- MOBIEL ---------- */
+@media (max-width: 600px) {
+  #bestelformulier, #bestelForm { width: 100% !important; max-width: 100% !important; }
+  #bestelformulier::before { padding: 24px 18px 20px !important; font-size: 15px !important; }
+  #callWaiterButtonWrapper { padding: 0 14px 16px !important; }
+  #callWaiterButtonWrapper button,
+  #callWaiterButtonWrapper a,
+  #callWaiterButtonWrapper input,
+  #callWaiterButtonWrapper > div { min-height: 56px !important; font-size: 17px !important; }
+  #bestelBody { padding: 0 12px 20px !important; }
+  #bestelBody tr.bestelCategory { margin: 14px 0 10px !important; }
+  #bestelBody tr.bestelCategory td,
+  #bestelBody tr.bestelCategory th { padding: 17px 48px 17px 16px !important; font-size: 14px !important; }
+  #bestelBody tr.bestelProduct {
+    grid-template-columns: 38px minmax(0, 1fr) auto !important;
+    gap: 9px !important;
+    padding: 11px 10px !important;
+    margin-bottom: 10px !important;
+    border-radius: 15px !important;
+  }
+  #bestelBody tr.bestelProduct td.bestelProductImage img { width: 36px !important; height: 42px !important; }
+  #bestelBody .bestelProductTitle,
+  #bestelBody .bestelProductTitle.clickable { font-size: 15px !important; }
+  #bestelBody .bestelProductQuantityDown,
+  #bestelBody .bestelProductQuantityUp {
+    width: 39px !important; min-width: 39px !important;
+    height: 39px !important; min-height: 39px !important;
+    border-radius: 10px !important;
+  }
+  body:not(:has(#bestelForm)):not(:has(#bestelBody)) table,
+  body:not(:has(#bestelForm)):not(:has(#bestelBody)) .orderOverview,
+  body:not(:has(#bestelForm)):not(:has(#bestelBody)) .bestelling,
+  body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="order-summary"],
+  body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="besteloverzicht"],
+  body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="bestelling"] {
+    width: calc(100% - 24px) !important;
+  }
+}
+
+
+/* ==========================================================
+   DE WERFKELDER V5.1 — afgeronde knoppen + wit headerlogo
+   ========================================================== */
+
+/* Maak alle zichtbare interactieve knoppen consistent afgerond */
+#bestelformulier button,
+#bestelForm button,
+#bestelformulier input[type="button"],
+#bestelformulier input[type="submit"],
+#bestelformulier a[role="button"],
+#bestelForm input[type="button"],
+#bestelForm input[type="submit"],
+#bestelForm a[role="button"],
+#callWaiterButtonWrapper button,
+#callWaiterButtonWrapper a,
+#bestelBody .bestelProductQuantityDown,
+#bestelBody .bestelProductQuantityUp,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) button,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) input[type="button"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) input[type="submit"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) a.button,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .btn {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease !important;
+}
+
+#bestelBody .bestelProductQuantityDown,
+#bestelBody .bestelProductQuantityUp {
+  border-radius: 12px !important;
+}
+
+#callWaiterButtonWrapper button,
+#callWaiterButtonWrapper a {
+  border-radius: 16px !important;
+}
+
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) button[type="submit"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) input[type="submit"] {
+  border-radius: 14px !important;
+}
+
+/* Logo: wit op zwart, zonder zichtbaar wit afbeeldingsvlak.
+   Dit werkt ook met het huidige zwarte logo op witte afbeelding:
+   invert + screen laat alleen het witte logo zichtbaar op zwart. */
+#bestelHeader img,
+header img[alt*="logo"],
+header img[src*="logo"] {
+  background: transparent !important;
+  background-color: transparent !important;
+  filter: brightness(0) invert(1) !important;
+  mix-blend-mode: screen !important;
+  object-fit: contain !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Voorkom dat een witte logo-wrapper zichtbaar blijft */
+#bestelHeader,
+#bestelHeader > *,
+#bestelHeader a,
+#bestelHeader div,
+#bestelHeader span {
+  background-color: transparent !important;
+}
+#bestelHeader {
+  background: #11100f !important;
+}
+
+/* De witte logo-PNG kan direct als nieuwe afbeelding worden gebruikt */
+#bestelHeader img {
+  max-width: 190px !important;
+  max-height: 105px !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* Mooie hover/active feedback zonder de QRorder-clickfunctie te wijzigen */
+@media (hover: hover) {
+  #bestelformulier button:hover,
+  #bestelForm button:hover,
+  #bestelBody .bestelProductQuantityDown:hover,
+  #bestelBody .bestelProductQuantityUp:hover {
+    background-color: #ad5524 !important;
+    box-shadow: 0 5px 12px rgba(0,0,0,.12) !important;
+  }
+}
+#bestelformulier button:active,
+#bestelForm button:active,
+#bestelBody .bestelProductQuantityDown:active,
+#bestelBody .bestelProductQuantityUp:active {
+  transform: scale(.97) !important;
+}
+
+
+/* V5.1 logo asset is already white + transparent: do not invert it */
+#bestelHeader img,
+header img[alt*="logo"],
+header img[src*="logo"] {
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+
+/* ==========================================================
+   DE WERFKELDER V6 — ontwerp zoals de gekozen voorbeeldmock-up
+   Centraal wit logo, zwarte geïntegreerde header, tafelnummer
+   gecentreerd en de bedieningsknop in dezelfde header.
+   ========================================================== */
+
+:root {
+  --wk-bg: #f2efe8;
+  --wk-surface: #fffdfa;
+  --wk-ink: #171513;
+  --wk-orange: #d66b20;
+  --wk-orange-dark: #b95717;
+  --wk-header: #0e0e0d;
+}
+
+/* Zwarte bovenkant: logo exact in het midden */
+#bestelHeader {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  min-height: 132px !important;
+  box-sizing: border-box !important;
+  padding: 22px 76px 12px !important;
+  margin: 0 !important;
+  background: var(--wk-header) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  text-align: center !important;
+}
+
+/* Origineel zwarte logo op wit vlak wordt wit op zwart:
+   het witte vlak wordt zwart en valt weg in de header. */
+#bestelHeader img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 220px !important;
+  max-height: 112px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  filter: brightness(0) invert(1) !important;
+  mix-blend-mode: normal !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Als QRorder extra logo-wrapper gebruikt, centreer die ook */
+#bestelHeader a,
+#bestelHeader > div,
+#bestelHeader > span {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Tafelnummer vormt één geheel met het zwarte logo-gedeelte */
+body:has(#bestelForm) h1,
+body:has(#bestelBody) h1,
+#bestelHeader + h1,
+#bestelHeader ~ h1 {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 8px 18px 22px !important;
+  background: var(--wk-header) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  text-align: center !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+  font-size: 30px !important;
+  line-height: 1.2 !important;
+  font-weight: 750 !important;
+  letter-spacing: .2px !important;
+}
+
+/* Bedieningsknop hoort visueel bij dezelfde header */
+#callWaiterButtonWrapper {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 8px 20px 24px !important;
+  background: var(--wk-header) !important;
+  border: 0 !important;
+  border-radius: 0 0 28px 28px !important;
+}
+#callWaiterButtonWrapper button,
+#callWaiterButtonWrapper a,
+#callWaiterButtonWrapper input,
+#callWaiterButtonWrapper > div {
+  min-height: 66px !important;
+  border-radius: 17px !important;
+  background: var(--wk-orange) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 19px !important;
+  font-weight: 750 !important;
+}
+
+/* Content start: genoeg ademruimte onder de header */
+#bestelformulier::before {
+  padding: 30px 24px 24px !important;
+  margin: 0 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif !important;
+}
+
+/* Zwarte categorieknoppen, afgerond zoals in de voorbeeldafbeelding */
+#bestelBody tr.bestelCategory {
+  background: var(--wk-header) !important;
+  border-radius: 17px !important;
+  margin-top: 16px !important;
+  margin-bottom: 12px !important;
+}
+#bestelBody tr.bestelCategory td,
+#bestelBody tr.bestelCategory th {
+  padding: 20px 54px 20px 20px !important;
+  font-size: 16px !important;
+  letter-spacing: 1.8px !important;
+}
+#bestelBody tr.bestelCategory::after {
+  right: 23px !important;
+  width: 10px !important;
+  height: 10px !important;
+}
+
+/* Productkaarten en knoppen: royaal afgerond */
+#bestelBody tr.bestelProduct {
+  border-radius: 22px !important;
+  padding: 15px 14px !important;
+  margin-bottom: 13px !important;
+  background: var(--wk-surface) !important;
+}
+#bestelBody .bestelProductQuantityDown,
+#bestelBody .bestelProductQuantityUp {
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  border-radius: 14px !important;
+  background: var(--wk-orange) !important;
+}
+
+/* Vaste winkelmand onderaan: zwart in plaats van QRorder-blauw */
+#bestelFooter, #bestelTotal, #bestelTotaal, #bestelTotaalBalk,
+#bestelTotalContainer, #bestelTotaalContainer, #bestelFooterWrapper,
+.bestelFooter, .bestelTotal, .bestelTotaal, .bestelTotaalBalk,
+.bestelTotalContainer, .bestelTotaalContainer, .orderFooter, .orderTotal,
+#orderFooter, #orderTotal, #orderTotalContainer {
+  background: var(--wk-header) !important;
+  color: #fff !important;
+  border-color: var(--wk-header) !important;
+  border-radius: 18px 18px 0 0 !important;
+}
+
+/* Alle overige interactieve knoppen dezelfde zachte radius */
+#bestelformulier button,
+#bestelForm button,
+#bestelformulier input[type="button"],
+#bestelformulier input[type="submit"],
+#bestelForm input[type="button"],
+#bestelForm input[type="submit"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) button,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) input[type="submit"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) a.button,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .btn {
+  border-radius: 15px !important;
+}
+
+/* Betaal- en controlepagina's: zwarte merkheader en oranje actieknop */
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) img[alt*="logo"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) img[src*="logo"] {
+  filter: brightness(0) invert(1) !important;
+  mix-blend-mode: normal !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) button[type="submit"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) input[type="submit"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) .btn-success,
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="pay"],
+body:not(:has(#bestelForm)):not(:has(#bestelBody)) [class*="confirm"] {
+  background: var(--wk-orange) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 15px !important;
+  min-height: 56px !important;
+}
+
+/* Mobiele verhoudingen zoals de gekozen referentie */
+@media (max-width: 600px) {
+  #bestelHeader {
+    min-height: 124px !important;
+    padding: 18px 64px 8px !important;
+  }
+  #bestelHeader img {
+    max-width: 190px !important;
+    max-height: 100px !important;
+  }
+  body:has(#bestelForm) h1,
+  body:has(#bestelBody) h1,
+  #bestelHeader + h1,
+  #bestelHeader ~ h1 {
+    font-size: 29px !important;
+    padding: 7px 16px 18px !important;
+  }
+  #callWaiterButtonWrapper {
+    padding: 8px 18px 22px !important;
+    border-radius: 0 0 25px 25px !important;
+  }
+  #callWaiterButtonWrapper button,
+  #callWaiterButtonWrapper a,
+  #callWaiterButtonWrapper input,
+  #callWaiterButtonWrapper > div {
+    min-height: 62px !important;
+    border-radius: 16px !important;
+  }
+  #bestelBody tr.bestelProduct {
+    border-radius: 20px !important;
+  }
+}
